@@ -85,8 +85,8 @@ const FactsSection = () => {
   }, [isVisible]);
 
   return (
-    <section ref={sectionRef} className="py-16 bg-brand-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section ref={sectionRef} className="py-16 bg-[#F8FFFF]">
+      <div className="max-w-300 mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
             Making a Difference in Numbers
@@ -112,8 +112,15 @@ const FactsSection = () => {
           ))}
         </div>
         
-        {/* Bottom Line */}
-        <div className="w-full h-1 bg-[#68C4D1] rounded-full"></div>
+        {/* Bottom Line with Circular Ends */}
+        <div className="flex items-center justify-center w-full">
+          {/* Left Circle */}
+          <div className="w-4 h-4 bg-[#68C4D1] opacity-60 rounded-full"></div>
+          {/* Line */}
+          <div className="flex-1 h-1 bg-[#68C4D1] opacity-60 mx-0"></div>
+          {/* Right Circle */}
+          <div className="w-4 h-4 bg-[#68C4D1] opacity-60 rounded-full"></div>
+        </div>
       </div>
     </section>
   );

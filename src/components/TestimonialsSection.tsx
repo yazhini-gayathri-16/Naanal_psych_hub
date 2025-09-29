@@ -48,7 +48,7 @@ const TestimonialsSection = () => {
   }, [testimonials.length]);
 
   return (
-    <section className="py-16 bg-white">
+    <section className="py-16 bg-[#E4F3F3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
@@ -67,10 +67,10 @@ const TestimonialsSection = () => {
           >
             {testimonials.concat(testimonials.slice(0, 2)).map((testimonial, index) => (
               <div key={index} className="w-1/3 flex-shrink-0 px-4">
-                <div className="bg-brand-50 rounded-lg p-6 h-full">
+                <div className="bg-gradient-to-br from-white via-blue-50 to-cyan-100 rounded-lg p-6 h-full shadow-sm border border-cyan-200">
                   <div className="flex mb-4">
                     {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="h-5 w-5 text-yellow-400 fill-current" />
+                      <Star key={i} className="h-5 w-5 text-[#B3ECEC] fill-current" />
                     ))}
                   </div>
                   <p className="text-gray-700 mb-4 leading-relaxed">
@@ -88,10 +88,10 @@ const TestimonialsSection = () => {
 
         {/* Mobile View - Single card with dots */}
         <div className="md:hidden">
-          <div className="bg-brand-50 rounded-lg p-6">
+          <div className="bg-gradient-to-br from-white via-blue-50 to-cyan-50 rounded-lg p-6 shadow-sm border border-gray-100">
             <div className="flex mb-4">
               {[...Array(testimonials[currentSlide].rating)].map((_, i) => (
-                <Star key={i} className="h-5 w-5 text-yellow-400 fill-current" />
+                <Star key={i} className="h-5 w-5 text-[#B3ECEC] fill-current" />
               ))}
             </div>
             <p className="text-gray-700 mb-4 leading-relaxed">
@@ -109,8 +109,8 @@ const TestimonialsSection = () => {
               <button
                 key={index}
                 onClick={() => setCurrentSlide(index)}
-                className={`w-3 h-3 rounded-full transition-colors ${
-                  currentSlide === index ? 'bg-brand' : 'bg-gray-300'
+                className={`w-7 h-7 rounded-full transition-colors ${
+                  currentSlide === index ? 'bg-brand' : 'bg-black'
                 }`}
               />
             ))}

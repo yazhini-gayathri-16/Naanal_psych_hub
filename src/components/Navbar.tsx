@@ -2,16 +2,18 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { Menu, X, ChevronDown } from 'lucide-react';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <div className="sticky top-0 z-50">
       {/* Top announcement bar */}
-      <div className="bg-brand text-white text-center py-2 text-sm bg-[#67AEB8]">
+      <div className="bg-brand text-white text-center py-2 text-xs bg-[#67AEB8]">
         Register for FREE Webinar:
       </div>
       
@@ -29,16 +31,24 @@ const Navbar = () => {
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex space-x-2">
+            <div className="hidden md:flex text-xs space-x-2">
               <Link 
                 href="/" 
-                className="text-gray-700 hover:text-white hover:bg-[#68C4D1] transition-all duration-300 px-4 py-2 rounded-md"
+                className={`transition-all duration-300 px-4 py-2 rounded-md ${
+                  pathname === '/' 
+                    ? 'text-white bg-[#68C4D1]' 
+                    : 'text-gray-700 hover:text-white hover:bg-[#68C4D1]'
+                }`}
               >
                 Home
               </Link>
               <Link 
                 href="/about" 
-                className="text-gray-700 hover:text-white hover:bg-[#68C4D1] transition-all duration-300 px-4 py-2 rounded-md"
+                className={`transition-all duration-300 px-4 py-2 rounded-md ${
+                  pathname === '/about' 
+                    ? 'text-white bg-[#68C4D1]' 
+                    : 'text-gray-700 hover:text-white hover:bg-[#68C4D1]'
+                }`}
               >
                 About AJ
               </Link>
@@ -47,7 +57,11 @@ const Navbar = () => {
               <div className="relative">
                 <button
                   onClick={() => setIsServicesOpen(!isServicesOpen)}
-                  className="text-gray-700 hover:text-white hover:bg-[#68C4D1] transition-all duration-300 px-4 py-2 rounded-md flex items-center space-x-1"
+                  className={`transition-all duration-300 px-4 py-2 rounded-md flex items-center space-x-1 ${
+                    pathname.startsWith('/services') 
+                      ? 'text-white bg-[#68C4D1]' 
+                      : 'text-gray-700 hover:text-white hover:bg-[#68C4D1]'
+                  }`}
                 >
                   <span>Services</span>
                   <ChevronDown className="h-4 w-4" />
@@ -96,13 +110,21 @@ const Navbar = () => {
 
               <Link 
                 href="/community" 
-                className="text-gray-700 hover:text-white hover:bg-[#68C4D1] transition-all duration-300 px-4 py-2 rounded-md"
+                className={`transition-all duration-300 px-4 py-2 rounded-md ${
+                  pathname === '/community' 
+                    ? 'text-white bg-[#68C4D1]' 
+                    : 'text-gray-700 hover:text-white hover:bg-[#68C4D1]'
+                }`}
               >
                 Community login
               </Link>
               <Link 
                 href="/contact" 
-                className="text-gray-700 hover:text-white hover:bg-[#68C4D1] transition-all duration-300 px-4 py-2 rounded-md"
+                className={`transition-all duration-300 px-4 py-2 rounded-md ${
+                  pathname === '/contact' 
+                    ? 'text-white bg-[#68C4D1]' 
+                    : 'text-gray-700 hover:text-white hover:bg-[#68C4D1]'
+                }`}
               >
                 Contact us
               </Link>

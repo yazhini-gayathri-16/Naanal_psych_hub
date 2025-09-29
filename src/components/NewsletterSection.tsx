@@ -45,54 +45,52 @@ const NewsletterSection = () => {
   };
 
   return (
-    <section className="py-16 bg-brand">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="text-white mb-8">
-          <Mail className="h-16 w-16 mx-auto mb-6 opacity-90" />
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Stay Connected
-          </h2>
-          <p className="text-xl text-brand-100 max-w-2xl mx-auto">
-            Subscribe to our newsletter for expert tips on child development, 
-            parenting strategies, and mental health awareness.
-          </p>
+    <section className="relative bg-[#F8FFFF] -mb-65 pb-32 pt-16">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Newsletter Card */}
+        <div className="relative z-10 bg-white rounded-2xl shadow-md p-8 md:p-12 text-center border border-gray-200">
+          <div className="mb-8">
+            <h2 className="text-2xl md:text-2xl font-bold text-gray-900 mb-4">
+              For the latest parental tips & news, delivered to your inbox weekly
+            </h2>
+            {/* Decorative line */}
+            <div className="flex items-center justify-center mb-8">
+              <div className="flex-1 h-px bg-gradient-to-r from-transparent via-[#68C4D1] to-transparent max-w-xs"></div>
+            </div>
+          </div>
+
+          <form onSubmit={handleSubmit} className="max-w-lg mx-auto">
+            <div className="flex flex-col sm:flex-row gap-3">
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Email"
+                className="flex-1 px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#68C4D1] focus:border-[#68C4D1] focus:outline-none text-gray-900 text-md placeholder-gray-500"
+                disabled={status === 'loading'}
+              />
+              <button
+                type="submit"
+                disabled={status === 'loading'}
+                className="bg-[#68C4D1] text-white text-md px-8 py-3 rounded-lg font-semibold hover:bg-[#5AB3C1] transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+              >
+                {status === 'loading' ? 'Subscribing...' : 'Subscribe'}
+              </button>
+            </div>
+          </form>
+
+          {status !== 'idle' && (
+            <div className={`mt-6 p-3 rounded-lg ${
+              status === 'success' 
+                ? 'bg-green-100 text-green-800' 
+                : status === 'error' 
+                  ? 'bg-red-100 text-red-800'
+                  : 'bg-blue-100 text-blue-800'
+            }`}>
+              {message}
+            </div>
+          )}
         </div>
-
-        <form onSubmit={handleSubmit} className="max-w-md mx-auto">
-          <div className="flex flex-col sm:flex-row gap-4">
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email address"
-              className="flex-1 px-4 py-3 rounded-lg border-0 focus:ring-2 focus:ring-white focus:outline-none text-gray-900"
-              disabled={status === 'loading'}
-            />
-            <button
-              type="submit"
-              disabled={status === 'loading'}
-              className="bg-white text-brand px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {status === 'loading' ? 'Subscribing...' : 'Subscribe'}
-            </button>
-          </div>
-        </form>
-
-        {status !== 'idle' && (
-          <div className={`mt-4 p-3 rounded-lg ${
-            status === 'success' 
-              ? 'bg-green-100 text-green-800' 
-              : status === 'error' 
-                ? 'bg-red-100 text-red-800'
-                : 'bg-blue-100 text-blue-800'
-          }`}>
-            {message}
-          </div>
-        )}
-
-        <p className="text-brand-100 text-sm mt-6">
-          We respect your privacy. Unsubscribe at any time.
-        </p>
       </div>
     </section>
   );
